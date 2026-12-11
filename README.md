@@ -24,6 +24,7 @@ Open a PR and invoke `/address-pr-review` in Claude Code (or `$address-pr-review
 - Fixes CI failures
 - Reads inline pull request comments — ignores resolved ones, and ones you already replied to
 - Re-checks a thread you replied to when you react 👀 to it
+- Reads actionable findings that sit in a review body instead of a thread (CodeRabbit's "Outside the diff", "Architecture review", …) and fixes them like threads; a 🚀 reaction marks a review handled
 - **Judges each suggestion before implementing it** — a bot asking is not a reason to change code
 - Makes code changes
 - Reports what it changed and the exact replies it proposes — and waits for your go-ahead
