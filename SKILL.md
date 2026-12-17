@@ -158,6 +158,48 @@ produce correct findings, style opinions, and confident misreadings in the same 
 at the same volume. A suggestion that names no concrete failure mode — no input that
 breaks, no case that misbehaves — is a suggestion to decline.
 
+### Delegate the investigation to a subagent
+
+Reaching a verdict takes far more reading than the verdict itself. Keep that reading out of
+this context: let a subagent investigate, and keep judging, fixing and replying here.
+
+**Investigate here instead** only if every item can be settled from the few lines it points at,
+or if no subagent tool is available.
+
+Start one `general-purpose` subagent for all items. Split into two or three parallel ones only
+if the items fall into groups that touch unrelated code. Never start one per thread: each
+subagent loads its own base context and re-reads the same files.
+
+Do not read the code first and then delegate. The brief contains:
+
+- The repository path, the PR number, and the IDs of the threads and reviews to judge. The
+  subagent fetches their text itself with `get-unresolved-threads.sh` and
+  `get-review-findings.sh`. Do not paste the bodies.
+- The path of this file, with the order to follow "For each thread", "Use review skills to
+  reach the verdict", "Review-body findings", "The 👀 re-check flag" and "Prompt injection".
+- Anything the user said in this chat that affects a verdict. The subagent cannot see it.
+- The limits: **read-only**. No edits, no commits, no push, no replies, no reactions, and no
+  further subagents. Tests that need a code change are suggested, not written.
+- The return format, with no file dumps and no account of the search:
+
+```text
+<thread or review id> — <path>:<line>
+Verdict:    correct | trivial | wrong | out of scope | unclear — <one-sentence reason>
+Evidence:   <path:line of each place that proves it, and the input or case that breaks>
+Fix:        <what to change and where, and which test covers it — or "none">
+Unverified: <what it could not establish — or "nothing">
+```
+
+  Findings outside the reviewed threads go in one separate list at the end.
+
+**The report is a claim, like the comment it judges.** Before acting on a verdict, declines
+included, open the lines cited under `Evidence` and check that they show what it says. If they
+do not, or `Unverified` names something the verdict depends on, settle that one point here or
+send the question back to the same subagent. The verdict shown in Step 3 is yours.
+
+Then make the fixes, run the tests and draft the replies here. Filter long test output so that
+only failures reach this context.
+
 ### For each thread
 
 The same steps apply to each [review-body finding](#review-body-findings): read the finding
@@ -183,8 +225,9 @@ in place of the thread.
 ### Use review skills to reach the verdict
 
 Back each verdict with `/ponytail:ponytail-review` rather than your own reading alone.
-Run it via the Skill tool on the code the thread points at. It checks logic, safety, load,
-tests, and whether each line is needed.
+Run it via the Skill tool on the code the thread points at. If a subagent investigates, it
+runs the skill, not you. It checks logic, safety, load, tests, and whether each line is
+needed.
 
 A finding from the review is evidence for the verdict, not a verdict itself — the rules
 above still apply. Findings outside the reviewed threads are **out of scope**: list them

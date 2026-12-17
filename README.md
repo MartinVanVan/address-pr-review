@@ -191,6 +191,7 @@ Resolved threads stay out of scope regardless — 👀 re-opens a skipped thread
 | CodeRabbit threads | Resolved like any other | Replied to, never resolved — CodeRabbit closes its own |
 | Reply language | Unspecified | Matches the thread's language |
 | `context: fork` | Enabled | Removed — a forked run can't stop to ask you mid-flight |
+| Investigation | In the main session | Read-only subagent by default; judging, fixing and replying stay in the main session |
 | Pre-approved tools | All helper scripts | Only the two read-only ones; `reply-to-thread.sh` still prompts |
 
 To get the full unresolved list, including threads you replied to and did not flag:
